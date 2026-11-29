@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wheels of the World</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#e9edf0;--bg2:#b9c4cc;--fg:#12202b;--muted:#4c6070;--panel:rgba(255,255,255,.78);--line:rgba(18,32,43,.18);--ac:#d62839;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg1:#1a232b;--bg2:#0b1116;--fg:#f1f3f4;--muted:#93a4b0;--panel:rgba(20,30,38,.8);--line:rgba(241,243,244,.18)}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 55%,var(--bg1),var(--bg2));color:var(--fg);font-family:"Syne",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.slide{position:fixed;inset:0;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(84px + env(safe-area-inset-bottom,0px));overflow-y:auto;display:none}
+.slide.on{display:block}
+h1{margin:0;font-size:clamp(42px,11vw,92px);line-height:.95;font-weight:800;letter-spacing:-.02em}
+h2{margin:0 0 6px;font-size:clamp(28px,6vw,44px);font-weight:800}
+.sub{color:var(--muted);font-size:15px;line-height:1.5;max-width:520px;margin:10px 0 0}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700;margin:20px 10px 0 0}
+.btn.alt{background:var(--panel);color:var(--fg);border:1px solid var(--line)}
+#s0{display:none;flex-direction:column;justify-content:center}
+#s0.on{display:flex}
+.stats{display:flex;gap:24px;margin-top:32px;color:var(--muted);font-size:14px}
+.stats b{display:block;font-size:28px;color:var(--fg)}
+#s1{padding:0}
+#view{position:absolute;inset:0}
+#c{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px;font-size:12px;font-weight:700;white-space:nowrap;display:flex;gap:6px;align-items:center;transition:opacity .15s}
+.lb i{width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.lb.sel{background:var(--ac);color:#fff}
+.hint{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:20px;right:20px;pointer-events:none}
+.hint p{margin:4px 0 0;color:var(--muted);font-size:13px}
+#info{position:absolute;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;backdrop-filter:blur(8px);max-width:520px;margin:0 auto}
+#info b{font-size:17px}#info p{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.mono{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.card small{color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin-top:10px}
+.chip{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}
+.plist{display:grid;gap:10px;margin-top:16px;max-width:640px}
+.plist button{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left}
+.plist b{display:block;margin-bottom:2px}.plist span{color:var(--muted);font-size:14px;line-height:1.4}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:var(--panel);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:5}
+nav button{flex:1;max-width:110px;background:none;border:0;border-radius:10px;padding:8px 2px;font-size:12px;font-weight:700;color:var(--muted)}
+nav button[aria-current="true"]{color:#fff;background:var(--ac)}
+</style>
+</head>
+<body>
+<section class="slide on" id="s0">
+  <h1>Wheels<br>of the World</h1>
+  <p class="sub">Turn a 3D car in any direction, tap every part to learn its name, and browse the model lineups of 10 famous car makers.</p>
+  <div><button class="btn" data-go="1">Explore the car</button><button class="btn alt" data-go="2">See brands</button></div>
+  <div class="stats"><div><b>10</b>brands</div><div><b>13</b>labeled parts</div><div><b>360°</b>free view</div></div>
+</section>
+<section class="slide" id="s1">
+  <div id="view"><canvas id="c"></canvas><div id="labels"></div></div>
+  <div class="hint"><h2 id="vt">BMW M4</h2><p id="vs">Drag to look around, pinch to zoom, tap a label.</p></div>
+  <div id="info"><b>Tap a label</b><p>Each dot on the car is a part. Its name and job show here.</p></div>
+</section>
+<section class="slide" id="s2"><h2>10 brands</h2><p class="sub">Pick a brand to see its models.</p><div class="grid" id="brands"></div></section>
+<section class="slide" id="s3"><h2 id="bn"></h2><p class="sub" id="bm"></p><div class="chips" id="chips"></div><div class="grid" id="models"></div><p class="sub">Main and best-known models of each brand, not every variant ever built.</p></section>
+<section class="slide" id="s4"><h2>Parts guide</h2><p class="sub">Every part labeled in the viewer. Tap one to see it on the car.</p><div class="plist" id="plist"></div></section>
+<nav id="nav"></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+var BR=[
+{n:"Bugatti",c:"France",y:1909,k:"#1d4e89",m:["Type 57 Atlantic","Veyron","Chiron","Divo","Centodieci","Bolide","Mistral","Tourbillon"]},
+{n:"Mercedes-Benz",c:"Germany",y:1926,k:"#4a5560",m:["A-Class","C-Class","E-Class","S-Class","G-Class","GLE","AMG GT","CLA","EQS"]},
+{n:"BMW",c:"Germany",y:1916,k:"#1c69d4",m:["3 Series","5 Series","7 Series","X3","X5","X7","M3","M4","M5","i4","iX"]},
+{n:"Porsche",c:"Germany",y:1931,k:"#9a1b1f",m:["911","718 Cayman","718 Boxster","Panamera","Cayenne","Macan","Taycan","918 Spyder"]},
+{n:"Ferrari",c:"Italy",y:1939,k:"#c8102e",m:["F40","Enzo","LaFerrari","F8 Tributo","812 Superfast","Roma","SF90 Stradale","296 GTB","Purosangue"]},
+{n:"Lamborghini",c:"Italy",y:1963,k:"#c99700",m:["Miura","Countach","Gallardo","Murciélago","Aventador","Huracán","Urus","Revuelto"]},
+{n:"Audi",c:"Germany",y:1909,k:"#6b6b6b",m:["A3","A4","A6","A8","Q5","Q7","RS6 Avant","R8","e-tron GT"]},
+{n:"Tesla",c:"USA",y:2003,k:"#b3262e",m:["Roadster","Model S","Model 3","Model X","Model Y","Cybertruck"]},
+{n:"Toyota",c:"Japan",y:1937,k:"#d1342b",m:["Corolla","Camry","Land Cruiser","Hilux","Prius","Supra","GR86"]},
+{n:"Rolls-Royce",c:"United Kingdom",y:1906,k:"#5b3a6b",m:["Phantom","Ghost","Wraith","Dawn","Cullinan","Spectre"]}
+];
+var P=[
+{n:"Headlight",d:"Lights the road ahead. Modern ones use LED or laser beams.",a:[2.1,.65,.55],v:[1,0,0],s:1},
+{n:"Hood",d:"The front lid that covers and protects the engine or front trunk.",a:[1.6,.84,0],v:[.3,1,0]},
+{n:"Windshield",d:"Front glass. It blocks wind and keeps the driver’s view clear.",a:[.9,1.1,0],v:[.7,.7,0]},
+{n:"Roof",d:"The top panel that shuts the cabin and adds body strength.",a:[-.1,1.46,0],v:[0,1,0]},
+{n:"Rear window",d:"Back glass that gives a view behind the car.",a:[-1.2,1.13,0],v:[-.7,.7,0]},
+{n:"Trunk",d:"The rear storage space for luggage.",a:[-1.85,.94,0],v:[-.3,1,0]},
+{n:"Tail light",d:"Red lights that show your position and braking to cars behind.",a:[-2.12,.78,.55],v:[-1,0,0],s:1},
+{n:"Wheel & tire",d:"The wheel carries the tire. The tire grips the road and absorbs bumps.",a:[1.25,.42,1.12],v:[0,0,1],s:1},
+{n:"Side mirror",d:"Lets the driver see the lanes beside and behind.",a:[.75,1.03,1.1],v:[0,0,1],s:1},
+{n:"Door",d:"Opens for entry and protects passengers from side impact.",a:[-.1,.62,1],v:[0,0,1],s:1},
+{n:"Front bumper",d:"Absorbs small impacts and guides air around the car.",a:[2.12,.4,0],v:[1,0,0]},
+{n:"Exhaust",d:"Pipes that carry engine gases out. Electric cars do not have them.",a:[-2.14,.36,.45],v:[-1,0,0]},
+{n:"Grille",d:"The front air intake. It cools the engine or brakes and shapes the car’s face.",a:[2.12,.5,0],v:[1,0,0]}
+];
+var $=function(i){return document.getElementById(i)};
+var cur=0,sel=0,sh=-1;
+var S=[0,1,2,3,4].map(function(i){return $('s'+i)});
+var names=["Home","3D view","Brands","Models","Parts"];
+$('nav').innerHTML=names.map(function(n,i){return '<button data-go="'+i+'">'+n+'</button>'}).join('');
+function go(i){
+  cur=i;
+  S.forEach(function(s,k){s.classList.toggle('on',k===i)});
+  document.querySelectorAll('#nav button').forEach(function(b,k){b.setAttribute('aria-current',k===i)});
+  if(i===1)setTimeout(resize,0);
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'&&cur<4)go(cur+1);if(e.key==='ArrowLeft'&&cur>0)go(cur-1)});
+
+$('brands').innerHTML=BR.map(function(b,i){return '<button class="card" data-b="'+i+'"><span class="mono" style="background:'+b.k+'">'+b.n[0]+'</span><b>'+b.n+'</b><small>'+b.c+' · since '+b.y+'</small></button>'}).join('');
+function renderB(){
+  var b=BR[sel];
+  $('bn').textContent=b.n;
+  $('bm').textContent=b.c+', founded in '+b.y+'. '+b.m.length+' models shown.';
+  $('models').innerHTML=b.m.map(function(m,i){return '<button class="card" data-m="'+i+'"><b>'+m+'</b><small>'+b.n+' · View in 3D</small></button>'}).join('');
+  $('chips').innerHTML=BR.map(function(x,i){return '<button class="chip" data-b="'+i+'" aria-pressed="'+(i===sel)+'">'+x.n+'</button>'}).join('');
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(b){sel=+b.dataset.b;renderB();go(3);S[3].scrollTop=0}});
+renderB();
+var buildCar;
+document.addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(b){if(buildCar)buildCar(sel,+b.dataset.m);go(1)}});
+$('plist').innerHTML=P.map(function(p,i){return '<button data-p="'+i+'"><b>'+p.n+'</b><span>'+p.d+'</span></button>'}).join('');
+document.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){showP(+b.dataset.p);go(1)}});
+
+var L=$('labels'),els=P.map(function(p,i){
+  var d=document.createElement('button');d.className='lb';d.innerHTML='<i></i>'+p.n;
+  d.onclick=function(){showP(i)};L.appendChild(d);return d;
+});
+function showP(i){
+  sh=i;
+  $('info').innerHTML='<b>'+P[i].n+'</b><p>'+P[i].d+'</p>';
+  els.forEach(function(e,k){e.classList.toggle('sel',k===i)});
+}
+
+var canvas=$('c'),renderer,scene,camera,tgt,yaw=.7,pit=.3,dist=9,auto=true;
+try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true})}catch(e){$('info').innerHTML='<b>3D is not supported</b><p>This browser cannot run WebGL. Brands and parts guide still work.</p>'}
+if(renderer){
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(40,1,.1,100);tgt=new THREE.Vector3(0,.6,0);
+  var car=new THREE.Group();scene.add(car);
+  var bm=new THREE.MeshStandardMaterial({color:0xd62839,metalness:.5,roughness:.3});
+  var gm=new THREE.MeshStandardMaterial({color:0x0a1218,metalness:.9,roughness:.1}),tm=new THREE.MeshStandardMaterial({color:0x111111,roughness:.9}),rm=new THREE.MeshStandardMaterial({color:0xc9d1d6,metalness:.9,roughness:.2}),dk=new THREE.MeshStandardMaterial({color:0x080808,roughness:.6}),hm=new THREE.MeshBasicMaterial({color:0xfff6d6}),lm=new THREE.MeshBasicMaterial({color:0xff2a2a});
+  function ext(pts,o,z){var s=new THREE.Shape();pts.forEach(function(p,i){i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1])});var g=new THREE.ExtrudeGeometry(s,o);g.translate(0,0,-z);return g}
+  function bx(w,h,d,m,x,y,z){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);car.add(o)}
+  var T={coupe:{L:2.15,nh:.68,hh:.86,fx:1,rf:.35,rr:-.7,bx:-1.5,th:.98,tt:.92,H:1.3,W:1.8,wr:.42},sedan:{L:2.3,nh:.72,hh:.88,fx:.9,rf:.3,rr:-.9,bx:-1.45,th:1,tt:.98,H:1.36,W:1.75,wr:.42},suv:{L:2.2,nh:.9,hh:1.08,fx:1,rf:.55,rr:-1.75,bx:-1.95,th:1.25,tt:1.25,H:1.72,W:1.9,wr:.5},super:{L:2.1,nh:.5,hh:.64,fx:.75,rf:.1,rr:-.55,bx:-1.3,th:.8,tt:.72,H:1.08,W:1.95,wr:.38},pickup:{L:2.4,nh:.88,hh:1.08,fx:.85,rf:.35,rr:-.25,bx:-.45,th:1.08,tt:1.05,H:1.7,W:1.95,wr:.5}};
+  var TL={coupe:'Coupe',sedan:'Sedan',suv:'SUV',super:'Supercar',pickup:'Pickup truck'};
+  var LS={coupe:["M4","911","718 Cayman","718 Boxster","AMG GT","CLA","Supra","GR86","Roma","Type 57 Atlantic","Wraith","Dawn"],super:["F40","Enzo","LaFerrari","F8 Tributo","812 Superfast","SF90 Stradale","296 GTB","Miura","Countach","Gallardo","Murciélago","Aventador","Huracán","Revuelto","R8","918 Spyder","Roadster","Veyron","Chiron","Divo","Centodieci","Bolide","Mistral","Tourbillon"],suv:["X3","X5","X7","iX","G-Class","GLE","Cayenne","Macan","Q5","Q7","Model X","Model Y","Land Cruiser","Cullinan","Urus","Purosangue"],pickup:["Hilux","Cybertruck"]};
+  var EVL=["i4","iX","EQS","Taycan","e-tron GT","Model S","Model 3","Model X","Model Y","Cybertruck","Spectre","Roadster"];
+  function typeOf(n){for(var k in LS)if(LS[k].indexOf(n)>-1)return k;return 'sedan'}
+  buildCar=function(bi,mi){
+    var b=BR[bi],nm=b.m[mi],t=typeOf(nm),s=T[t],ev=EVL.indexOf(nm)>-1,m4=nm==='M4',L=s.L,W=s.W,hw=W/2,wr=s.wr;
+    while(car.children.length)car.remove(car.children[0]);
+    bm.color.set(b.k);
+    var dp=W-.16;
+    car.add(new THREE.Mesh(ext([[-L,.3],[L,.3],[L,s.nh],[s.fx,s.hh],[s.rf,s.H],[s.rr,s.H],[s.bx,s.th],[-L,s.tt]],{depth:dp,bevelEnabled:true,bevelSize:.08,bevelThickness:.08,bevelSegments:3},dp/2),bm));
+    car.add(new THREE.Mesh(ext([[s.fx-.12,s.hh+.03],[s.rf-.02,s.H-.07],[s.rr+.02,s.H-.07],[s.bx+.1,s.th+.03]],{depth:W+.04,bevelEnabled:false},(W+.04)/2),gm));
+    var xs=[L-.75,-(L-.7)];
+    xs.forEach(function(x){[1,-1].forEach(function(sg){
+      var t1=new THREE.Mesh(new THREE.CylinderGeometry(wr,wr,.32,32),tm);t1.rotation.x=Math.PI/2;t1.position.set(x,wr,sg*(hw+.05));car.add(t1);
+      var r1=new THREE.Mesh(new THREE.CylinderGeometry(wr*.62,wr*.62,.34,16),rm);r1.rotation.x=Math.PI/2;r1.position.copy(t1.position);car.add(r1);
+    })});
+    [-1,1].forEach(function(sg){
+      bx(.12,.11,.38,hm,L+.08,s.nh-.07,sg*hw*.55);
+      bx(.1,.1,.42,lm,-L-.08,s.tt-.1,sg*hw*.55);
+      bx(.18,.13,.1,bm,s.fx-.1,s.hh+.16,sg*(hw+.1));
+    });
+    var gy=.3+(s.nh-.3)/2,gh=Math.min(.3,(s.nh-.3)*.7);
+    if(m4)[-1,1].forEach(function(sg){bx(.06,gh,.22,dk,L+.1,gy,sg*.2)});else bx(.06,gh*.8,hw*.55,dk,L+.1,gy,0);
+    if(!ev)(m4?[-.4,-.2,.2,.4]:[-.3,.3]).forEach(function(z){var x=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.2,12),rm);x.rotation.z=Math.PI/2;x.position.set(-L-.1,.36,z);car.add(x)});
+    if(m4)bx(.2,.04,W*.85,bm,-L+.1,s.tt+.07,0);
+    [[L+.08,s.nh-.07,hw*.55],[(L+s.fx)/2,(s.nh+s.hh)/2+.1,0],[(s.fx+s.rf)/2,(s.hh+s.H)/2+.03,0],[(s.rf+s.rr)/2,s.H+.1,0],[(s.rr+s.bx)/2,(s.H+s.th)/2+.03,0],[(s.bx-L)/2,(s.th+s.tt)/2+.1,0],[-L-.08,s.tt-.1,hw*.55],[xs[0],wr,hw+.2],[s.fx-.1,s.hh+.16,hw+.25],[(s.fx+s.bx)/2,.65,hw+.1],[L+.12,.4,0],[-L-.14,.36,.3],[L+.14,gy,0]].forEach(function(a,i){P[i].a=a});
+    P[11].off=ev;
+    $('vt').textContent=b.n+' '+nm;
+    $('vs').textContent=TL[t]+(ev?' · electric':'')+'. Drag to look around, tap a label.';
+    $('info').innerHTML='<b>Tap a label</b><p>Each dot on the car is a part. Its name and job show here.</p>';
+    els.forEach(function(e){e.classList.remove('sel')});auto=true;
+  };
+  buildCar(2,BR[2].m.indexOf('M4'));
+  var fl=new THREE.Mesh(new THREE.CircleGeometry(4.2,64),new THREE.MeshStandardMaterial({color:0x2a3640,roughness:.8,transparent:true,opacity:.5}));
+  fl.rotation.x=-Math.PI/2;fl.position.y=.001;scene.add(fl);
+  var gr=new THREE.PolarGridHelper(4.2,8,6,64,0x7f93a1,0x7f93a1);gr.material.transparent=true;gr.material.opacity=.3;scene.add(gr);
+  scene.add(new THREE.AmbientLight(0xffffff,.6));
+  var k=new THREE.DirectionalLight(0xffffff,1.1);k.position.set(4,6,5);scene.add(k);
+  var k2=new THREE.DirectionalLight(0xffffff,.6);k2.position.set(-4,-2,-5);scene.add(k2);
+  var k3=new THREE.DirectionalLight(0x8ec5ff,.6);k3.position.set(-5,3,-4);scene.add(k3);
+
+  var ptr={},pd=0;
+  canvas.addEventListener('pointerdown',function(e){ptr[e.pointerId]={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);auto=false});
+  canvas.addEventListener('pointermove',function(e){
+    var p=ptr[e.pointerId];if(!p)return;
+    var ids=Object.keys(ptr);
+    if(ids.length===2){
+      var o=ptr[ids.filter(function(i){return +i!==e.pointerId})[0]];
+      var d0=Math.hypot(p.x-o.x,p.y-o.y);p.x=e.clientX;p.y=e.clientY;
+      var d1=Math.hypot(p.x-o.x,p.y-o.y);dist=Math.min(16,Math.max(4.5,dist*d0/d1));
+    }else{yaw-=(e.clientX-p.x)*.007;pit=Math.max(-1.45,Math.min(1.45,pit+(e.clientY-p.y)*.007));p.x=e.clientX;p.y=e.clientY}
+  });
+  function up(e){delete ptr[e.pointerId]}
+  canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+  canvas.addEventListener('wheel',function(e){e.preventDefault();dist=Math.min(16,Math.max(4.5,dist*(1+e.deltaY*.001)))},{passive:false});
+  addEventListener('resize',resize);
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches,v3=new THREE.Vector3(),vd=new THREE.Vector3();
+  function tick(){
+    requestAnimationFrame(tick);
+    if(cur!==1)return;
+    if(auto&&!still)yaw+=.003;
+    var w=canvas.clientWidth,h=canvas.clientHeight;
+    camera.position.set(tgt.x+dist*Math.cos(pit)*Math.sin(yaw),tgt.y+dist*Math.sin(pit),tgt.z+dist*Math.cos(pit)*Math.cos(yaw));
+    camera.lookAt(tgt);
+    renderer.render(scene,camera);
+    P.forEach(function(p,i){
+      var f=p.s&&camera.position.z<0?-1:1;
+      v3.set(p.a[0],p.a[1],p.a[2]*f);
+      vd.copy(camera.position).sub(v3).normalize();
+      var dt=vd.x*p.v[0]+vd.y*p.v[1]+vd.z*p.v[2]*f;
+      var op=p.off?0:Math.max(0,Math.min(1,dt*3));
+      v3.project(camera);
+      var e=els[i];
+      e.style.opacity=op;e.style.pointerEvents=op>.3?'auto':'none';
+      e.style.transform='translate('+((v3.x*.5+.5)*w-12)+'px,'+((-v3.y*.5+.5)*h-10)+'px)';
+    });
+  }
+  tick();
+}
+function resize(){
+  if(!renderer)return;
+  var w=$('view').clientWidth,h=$('view').clientHeight;if(!w)return;
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  dist=Math.max(dist,w<h?11:9);
+}
+go(0);
+</script>
+</body>
+</html>
